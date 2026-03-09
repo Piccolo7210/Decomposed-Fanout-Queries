@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan-Out Visualizer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+
+    header {
+      background: #181825;
+      padding: 14px 16px;
+      border-bottom: 1px solid #313244;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #cba6f7;
+    }
+
+    .badge {
+      background: #a6e3a1;
+      color: #1e1e2e;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    section {
+      padding: 14px 16px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    label {
+      color: #a6adc8;
+      font-size: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #181825;
+      border: 1px solid #313244;
+      border-radius: 6px;
+      color: #cdd6f4;
+      padding: 6px 10px;
+      font-size: 12px;
+      margin-top: 4px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #cba6f7;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    button#save-btn {
+      width: 100%;
+      padding: 8px;
+      background: #cba6f7;
+      color: #1e1e2e;
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+
+    button#save-btn:hover { background: #b4befe; }
+
+    .status-bar {
+      font-size: 11px;
+      color: #a6e3a1;
+      text-align: center;
+      padding: 8px;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid #313244;
+      padding: 10px 16px;
+      font-size: 11px;
+      color: #45475a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚡ Fan-Out Visualizer</h1>
+    <span class="badge">v1.0</span>
+  </header>
+
+  <section>
+    <div class="field">
+      <label for="backend-url">Backend URL</label>
+      <input type="text" id="backend-url" value="http://localhost:8000/decompose" />
+    </div>
+
+    <div class="field">
+      <label for="model-name">Ollama Model</label>
+      <input type="text" id="model-name" placeholder="e.g. llama3.1" />
+    </div>
+
+    <button id="save-btn">Save Settings</button>
+    <div class="status-bar" id="status-bar">✓ Settings saved!</div>
+  </section>
+
+  <footer>Open ChatGPT and submit a prompt to see fan-out queries.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
